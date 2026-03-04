@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Holi</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0,#8a2be2);
+    background-size:400% 400%;
+    animation:bg 8s infinite alternate;
+    font-family:Arial, sans-serif;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+h1{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:70px;
+    color:white;
+    text-shadow:0 0 20px yellow,0 0 40px red;
+    animation:zoom 2s infinite alternate;
+}
+
+@keyframes zoom{
+    from{transform:translate(-50%,-50%) scale(1);}
+    to{transform:translate(-50%,-50%) scale(1.2);}
+}
+
+/* color particles */
+.particle{
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌈 Happy Holi 🌈</h1>
+
+<script>
+const colors = ["red","yellow","blue","green","pink","orange","purple"];
+
+function createParticle(){
+    const p = document.createElement("div");
+    p.classList.add("particle");
+
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (2 + Math.random()*3) + "s";
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>{p.remove()},4000);
+}
+
+setInterval(createParticle, 80);
+</script>
+
+</body>
+</html>
